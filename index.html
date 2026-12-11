@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Cost Scan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <h1>Service Cost Scan</h1>
+        <p>Helping tenants and landlords understand service costs.</p>
+    </header>
+
+
+    <!-- Main content -->
+
+    <main class="container">
+
+        <div class="notice">
+            Preliminary prototype.
+        </div>
+
+
+        <!-- Questionnaire -->
+
+        <section class="card">
+
+            <h2>Check your service costs</h2>
+
+            <p>Answer the following questions to receive a personalised estimate.</p>
+
+            <form id="scan-form">
+
+                <label for="role">
+                    Are you a tenant or landlord?
+                </label>
+
+                <select id="role" required>
+                    <option value="tenant">Tenant</option>
+                    <option value="landlord">Landlord</option>
+                </select>
+
+
+                <label for="contract-date">
+                    Rental contract start date
+                </label>
+
+                <input type="date" id="contract-date" required>
+
+
+                <label for="category">
+                    Service category
+                </label>
+
+                <select id="category" required>
+                    <option value="cleaning">
+                        Cleaning of communal areas
+                    </option>
+                </select>
+
+
+                <label for="area">
+                    Communal surface area (m²)
+                </label>
+
+                <input type="number" id="area"
+                       min="1" step="0.1"
+                       placeholder="e.g. 100" required>
+
+
+                <label for="households">
+                    Number of households sharing the service
+                </label>
+
+                <input type="number" id="households"
+                       min="1" step="1"
+                       placeholder="e.g. 8" required>
+
+
+                <label for="frequency">
+                    Cleaning frequency
+                </label>
+
+                <select id="frequency" required>
+                    <option value="1">Once a week</option>
+                    <option value="2">Twice a week</option>
+                    <option value="3">Three times a week</option>
+                    <option value="5">Five times a week</option>
+                    <option value="7">Every day</option>
+                </select>
+
+
+                <label for="charge">
+                    Current monthly charge (€)
+                </label>
+
+                <input type="number" id="charge"
+                       min="0" step="0.01"
+                       placeholder="e.g. 45" required>
+
+
+                <button type="submit">
+                    Calculate estimate
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Results section -->
+
+        <section id="results" class="card" hidden>
+
+            <h2>Your service cost assessment</h2>
+
+            <p>
+                Current monthly charge:
+                <span id="current-charge"></span>
+            </p>
+
+            <p>
+                Estimated monthly cost:
+                <span id="estimated-cost"></span>
+            </p>
+
+            <p>
+                Estimated range:
+                <span id="estimated-range"></span>
+            </p>
+
+
+            <!-- Graphical cost comparison -->
+
+            <div class="comparison">
+
+                <h3>How do your costs compare?</h3>
+
+                <div class="legend">
+
+                    <span class="legend-item">
+                        <span class="legend-range"></span>
+                        Estimated range
+                    </span>
+
+                    <span class="legend-item">
+                        <span class="legend-charge"></span>
+                        Your current charge
+                    </span>
+
+                </div>
+
+                <div class="comparison-track" aria-hidden="true">
+
+                    <div id="benchmark-range"></div>
+
+                    <div id="charge-marker"></div>
+
+                </div>
+
+                <div class="scale">
+
+                    <span>€0</span>
+
+                    <span id="scale-max"></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Assessment -->
+
+            <p id="assessment"></p>
+
+
+            <!-- Recommendations -->
+
+            <h3>Recommended next steps</h3>
+
+            <p id="recommendation"></p>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+        TU Delft | EPA Societal Challenge Project
+    </footer>
+
+
+    <!-- JavaScript connection -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

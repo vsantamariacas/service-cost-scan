@@ -1,0 +1,269 @@
+
+/* General settings */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F4F6F8;
+    color: #14213D;
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    background-color: #14213D;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #DCE3EC;
+}
+
+/* Main container */
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Prototype disclaimer */
+
+.notice {
+    background-color: #FFF4E5;
+    border-left: 4px solid #E67E22;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Cards */
+
+.card {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748B;
+}
+
+/* Questionnaire */
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    font-size: 15px;
+    color: #14213D;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #E67E22;
+    border-color: #E67E22;
+}
+
+/* Calculate button */
+
+button {
+    margin-top: 30px;
+    padding: 14px;
+    background-color: #E67E22;
+    color: #14213D;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #F39C12;
+}
+
+button:focus-visible {
+    outline: 3px solid #14213D;
+    outline-offset: 3px;
+}
+
+/* Results */
+
+#results span {
+    color: #14213D;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+#assessment {
+    background-color: #F1F5F9;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+    padding: 20px;
+}
+
+/* Mobile compatibility */
+
+@media (max-width: 600px) {
+    .card {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+}
+
+/* Cost comparison chart */
+
+.comparison {
+    margin: 25px 0;
+    padding: 20px;
+    background-color: #F8FAFC;
+    border-radius: 8px;
+}
+
+.comparison h3 {
+    margin-top: 0;
+}
+
+/* Chart legend */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+#results .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.legend-range {
+    display: inline-block;
+    width: 20px;
+    height: 12px;
+    border-radius: 3px;
+    background-color: #398775;
+}
+
+.legend-charge {
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background-color: #D9651E;
+}
+
+/* Chart track */
+
+.comparison-track {
+    position: relative;
+    height: 22px;
+    background-color: #E2E8F0;
+    border-radius: 10px;
+}
+
+#benchmark-range {
+    position: absolute;
+    height: 100%;
+    background-color: #398775;
+    border-radius: 5px;
+}
+
+#charge-marker {
+    position: absolute;
+    top: -7px;
+    height: 36px;
+    width: 4px;
+    background-color: #D9651E;
+    border-radius: 2px;
+    transform: translateX(-50%);
+}
+
+/* Chart scale */
+
+.scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+#results .scale span {
+    font-size: 12px;
+    font-weight: normal;
+    color: #64748B;
+}
+
+/* Assessment messages */
+
+#assessment.above {
+    background-color: #FFF4E5;
+    border-left: 4px solid #D9651E;
+}
+
+#assessment.within {
+    background-color: #E8F5EF;
+    border-left: 4px solid #398775;
+}
+
+#assessment.below {
+    background-color: #E8F0FA;
+    border-left: 4px solid #426B92;
+}
